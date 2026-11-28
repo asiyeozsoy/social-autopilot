@@ -4300,5 +4300,19 @@
     "at": "2026-11-28T16:09:39+00:00",
     "reason": "too late",
     "status": "skipped"
+  },
+  "tinynotes/2026-11-28_1930_tiny-hey-you::facebook": {
+    "at": "2026-11-28T18:31:56+00:00",
+    "attempts": 1,
+    "remote_id": "1219053030786052",
+    "status": "published",
+    "url": "https://www.facebook.com/reel/1219053030786052"
+  },
+  "tinynotes/2026-11-28_1930_tiny-hey-you::instagram": {
+    "at": "2026-11-28T18:31:45+00:00",
+    "attempts": 1,
+    "remote_id": "17980295979149944",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DgS52fxtsXu/"
   }
 }
