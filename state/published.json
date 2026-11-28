@@ -4314,5 +4314,19 @@
     "remote_id": "17980295979149944",
     "status": "published",
     "url": "https://www.instagram.com/reel/DgS52fxtsXu/"
+  },
+  "tinynotes/2026-11-28_2100_dad-quiet-video::facebook": {
+    "at": "2026-11-28T20:02:54+00:00",
+    "attempts": 1,
+    "remote_id": "3955923004560234",
+    "status": "published",
+    "url": "https://www.facebook.com/reel/3955923004560234"
+  },
+  "tinynotes/2026-11-28_2100_dad-quiet-video::instagram": {
+    "at": "2026-11-28T20:02:43+00:00",
+    "attempts": 1,
+    "remote_id": "18150172192575628",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DgTEQskAPos/"
   }
 }
