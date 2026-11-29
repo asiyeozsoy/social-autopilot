@@ -35,7 +35,7 @@ jobs:
       - name: Make JPEG copies (Instagram/TikTok accept JPEG only)
         run: pip install pillow && python tools/make_jpegs.py content
       - name: TikTok hand-off page (vertical copies of landscape videos)
-        run: sudo apt-get install -y -qq ffmpeg >/dev/null && python tools/tiktok_feed.py
+        run: (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python tools/tiktok_feed.py) || echo "TikTok page refresh skipped"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
