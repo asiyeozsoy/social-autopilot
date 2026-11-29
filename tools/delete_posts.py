@@ -44,6 +44,18 @@ def main():
                     pages[page] = facebook.page_token(page)
                 tok = pages[page]
             r = requests.delete(f"{G}/{e['remote_id']}", params={"access_token": tok}, timeout=60)
+            if plat == "instagram" and not r.ok:  # fall back to the Page token, then the system user token
+                page = os.environ[f"{brand}_FB_PAGE_ID"]
+                if page not in pages:
+                    pages[page] = facebook.page_token(page)
+                for alt in (pages[page], os.environ.get("META_SYSTEM_TOKEN", "")):
+                    if not alt:
+                        continue
+                    r2 = requests.delete(f"{G}/{e['remote_id']}", params={"access_token": alt}, timeout=60)
+                    print(f"      retry with other key: HTTP {r2.status_code} {r2.text[:160]}")
+                    if r2.ok:
+                        r = r2
+                        break
             try:
                 body = r.json()
             except Exception:
