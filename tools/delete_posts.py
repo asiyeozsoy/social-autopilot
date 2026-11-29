@@ -56,7 +56,7 @@ def main():
                 fail += 1
                 print(f"FAIL  {k} HTTP {r.status_code} {str(body.get('error', body))[:200]}")
     if not dry:
-        state_f.write_text(json.dumps(state, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+        state_f.write_text(json.dumps(state, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
     print(f"deleted {ok}, failed {fail}")
 
 
