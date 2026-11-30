@@ -5,3 +5,7 @@
 - Every video carries the brand logo (TinyNotes / Factyeap).
 - Quality bar: only content that is genuinely funny or moving, very shareable, with a strong hook in the first second. Never reuse the same scenario (e.g. parents bickering / thermostat / "5-minute fix"); fewer, better posts over filler.
 - Keep all text and the logo inside the safe area (at least 120 px from the left/right edges, clear of the top bar and bottom caption area).
+- Text layout: centre all text horizontally AND keep it in the middle band of the frame (never hugging the top, bottom or side edges), illustration/animation in the centre. Safe area on every post, video and carousel, no exceptions — check before publishing.
+- Hook first on every piece of content. Text in videos must change fast (about 1–1.5 s per line: readable but quick); slow text transitions lose people.
+- Reels/videos: Asiye can only add trending music at upload time, so videos are not auto-published as reels unless she says so; carousels (where she adds music after publishing) are the default. Cheap motion = "flipbook" carousels: the same scene across slides with a small change each slide.
+- Never delete published content (especially the animated two-bunny "duo" videos) unless she names the exact posts.
