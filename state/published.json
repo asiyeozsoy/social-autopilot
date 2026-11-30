@@ -1546,6 +1546,20 @@
     "status": "published",
     "url": "https://youtube.com/shorts/42JpghBZouY"
   },
+  "factyeap/2026-11-30_1900_bears-rest-my-eyes-post::facebook": {
+    "at": "2026-11-30T18:09:34+00:00",
+    "attempts": 1,
+    "remote_id": "633502523179601_122260615562854899",
+    "status": "published",
+    "url": "https://www.facebook.com/633502523179601_122260615562854899"
+  },
+  "factyeap/2026-11-30_1900_bears-rest-my-eyes-post::instagram": {
+    "at": "2026-11-30T18:09:24+00:00",
+    "attempts": 1,
+    "remote_id": "18173266732473981",
+    "status": "published",
+    "url": "https://www.instagram.com/p/DgYA7C-HTfR/"
+  },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
     "attempts": 1,
