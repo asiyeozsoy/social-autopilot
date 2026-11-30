@@ -89,10 +89,50 @@ def _logo(im, brand, side="right"):
     im.alpha_composite(lg, (x0, H - lg.height - 70))
 
 
+_SESSION = None
+
+
+def subject_top(im):
+    """y (slide pixels) of the top of the main character, from a background-removal mask of the
+    central columns. Text must end above this line."""
+    global _SESSION
+    from rembg import new_session, remove
+    if _SESSION is None:
+        _SESSION = new_session("u2net")
+    small = im.convert("RGB").resize((W // 2, H // 2))
+    m = np.asarray(remove(small, session=_SESSION, only_mask=True)) > 128
+    cols = m[:, int(W * 0.5 * 0.2): int(W * 0.5 * 0.8)]
+    rows = np.where(cols.sum(axis=1) > 6)[0]
+    return int(rows[0] * 2) if len(rows) else H
+
+
+def _block_h(d, text, size, brand, sub):
+    f, lines, s = _fit(d, text, size, brand, TEXT_W, 3)
+    h = int(s * (1.1 if brand == "tinynotes" else 1.18)) * len(lines)
+    if sub:
+        fs, sl, ss = _fit(d, sub, int(s * 0.62), brand, TEXT_W, 2)
+        h += 18 + int(ss * (1.1 if brand == "tinynotes" else 1.18)) * len(sl)
+    return h
+
+
 def flip_slide(art, out, text, sub=None, brand="tinynotes", y=300, size=None, logo="right"):
     im = _cover(Image.open(art).convert("RGB")).convert("RGBA")
     d = ImageDraw.Draw(im)
     size = size or (118 if brand == "tinynotes" else 84)
+    top = subject_top(im)
+    gap, y_min = 50, 130
+    # keep the text above the character's head: move it up, then shrink it if it still won't fit
+    while True:
+        bh = _block_h(d, text, size, brand, sub)
+        if y + bh <= top - gap:
+            break
+        if top - gap - bh >= y_min:
+            y = top - gap - bh
+            break
+        if size <= 60:
+            y = y_min
+            break
+        size -= 6
     f, lines, s = _fit(d, text, size, brand, TEXT_W, 3)
     box = np.asarray(im.convert("L").crop((SAFE_X, y, W - SAFE_X, y + 300))).mean()
     ink, halo, strength = ((44, 32, 26), (255, 250, 242), 0.55) if box > 140 else ((255, 248, 236), (18, 12, 8), 0.75)
