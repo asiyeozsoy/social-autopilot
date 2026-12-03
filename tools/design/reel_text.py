@@ -46,7 +46,8 @@ def _subject_top(png):
 
 def _layer(text, brand, top):
     bottom = text.startswith("^")   # "^text": put it in the lower band (over the table/body, never a face)
-    text = text.lstrip("^")
+    right = text.startswith(">")    # ">text": short line in the upper-right empty area (close-ups)
+    text = text.lstrip("^>")
     main, _, sub = text.partition("|")
     size = 136 if brand == "tinynotes" else 96
     d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
@@ -67,15 +68,15 @@ def _layer(text, brand, top):
         fs = _font(brand, int(size * 0.62))
         sub_lines = textwrap.wrap(sub, 30) if sub else []
         bh = lh * len(lines) + (18 + int(fs.size * 1.15) * len(sub_lines) if sub_lines else 0)
-        y = min(560, top - 60 - bh) if not bottom else 1440 - bh
-        if bottom or y >= TOP_MIN or size <= 70:
+        y = 420 if right else (min(560, top - 90 - bh) if not bottom else 1440 - bh)
+        if right or bottom or y >= TOP_MIN or size <= 70:
             y = max(TOP_MIN, y)
             break
         size -= 6
     lay = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     for ln in lines:
-        x = (VW - d.textlength(ln, font=f)) / 2
+        x = (VW - d.textlength(ln, font=f)) / 2 if not right else min(VW - SAFE_X - d.textlength(ln, font=f), VW * 0.72 - d.textlength(ln, font=f) / 2)
         if brand == "factyeap":
             d.text((x, y), ln, font=f, fill="white", stroke_width=7, stroke_fill=(20, 16, 14))
         else:
