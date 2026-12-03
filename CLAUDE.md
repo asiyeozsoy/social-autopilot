@@ -11,3 +11,4 @@
 - Never delete published content (especially the animated two-bunny "duo" videos) unless she names the exact posts.
 - Credits: NEVER generate still images (flipbook frames, carousel art, start frames, fixes, outpaints) with Higgsfield credits — not even when she says "make it in Higgsfield" (that means the animation). Stills are made free in Google Flow (Nano Banana) or ChatGPT image generation through her browser (computer link). Higgsfield credits are for video only.
 - Text must never cover the character: on every slide the text block ends above the subject's head (auto-detected), especially on the last, punchline slide.
+- Factyeap: drop the dad archetype (stingy/grumpy dad, thermostat, "rest my eyes", no-instructions dad) — it was overused. Build viral, strong-hook ideas around the cub, mom, the whole family or interactive formats ("which bear are you", tag-your-family).
