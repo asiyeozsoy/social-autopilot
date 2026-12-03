@@ -45,6 +45,8 @@ def _subject_top(png):
 
 
 def _layer(text, brand, top):
+    bottom = text.startswith("^")   # "^text": put it in the lower band (over the table/body, never a face)
+    text = text.lstrip("^")
     main, _, sub = text.partition("|")
     size = 136 if brand == "tinynotes" else 96
     d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
@@ -65,8 +67,8 @@ def _layer(text, brand, top):
         fs = _font(brand, int(size * 0.62))
         sub_lines = textwrap.wrap(sub, 30) if sub else []
         bh = lh * len(lines) + (18 + int(fs.size * 1.15) * len(sub_lines) if sub_lines else 0)
-        y = min(560, top - 60 - bh)
-        if y >= TOP_MIN or size <= 70:
+        y = min(560, top - 60 - bh) if not bottom else 1440 - bh
+        if bottom or y >= TOP_MIN or size <= 70:
             y = max(TOP_MIN, y)
             break
         size -= 6
@@ -94,7 +96,7 @@ def _layer(text, brand, top):
 
 def _logo(brand):
     lg = Image.open(ROOT / f"brand/{brand}_wm_white.png").convert("RGBA")
-    lw = 120
+    lw = 120 if brand == "tinynotes" else 230
     lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
     lay = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     sh = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
