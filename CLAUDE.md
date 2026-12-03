@@ -9,5 +9,5 @@
 - Hook first on every piece of content. Text in videos must change fast (about 1–1.5 s per line: readable but quick); slow text transitions lose people.
 - Reels/videos: Asiye can only add trending music at upload time, so videos are not auto-published as reels unless she says so; carousels (where she adds music after publishing) are the default. Cheap motion = "flipbook" carousels: the same scene across slides with a small change each slide.
 - Never delete published content (especially the animated two-bunny "duo" videos) unless she names the exact posts.
-- Credits: generate still images (flipbook frames, carousel art) with Asiye's subscriptions — ChatGPT image generation or Google Flow (free Nano Banana) in her browser — not with Higgsfield credits. Higgsfield is for animation/video only.
+- Credits: NEVER generate still images (flipbook frames, carousel art, start frames, fixes, outpaints) with Higgsfield credits — not even when she says "make it in Higgsfield" (that means the animation). Stills are made free in Google Flow (Nano Banana) or ChatGPT image generation through her browser (computer link). Higgsfield credits are for video only.
 - Text must never cover the character: on every slide the text block ends above the subject's head (auto-detected), especially on the last, punchline slide.
