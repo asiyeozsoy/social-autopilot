@@ -1,0 +1,25 @@
+brand: tinynotes
+publish_at: '2026-12-04T21:00:00+01:00'
+platforms:
+  instagram:
+    kind: reel
+    media:
+    - video.mp4
+    cover: cover.jpg
+    caption: 'to my old best friend 🤍
+
+
+      Send this to them. It''s not too late.
+
+
+      #sendthistosomeone #bestfriend #imissyou #friendship #tinynotes #cuteanimation'
+  youtube:
+    kind: short
+    media:
+    - video.mp4
+    title: 'To My Old Best Friend… 🥺 #shorts'
+    description: 'A tiny bunny, a phone, and a message that''s hard to send. Send
+      this to them. It''s not too late.
+
+
+      #tinynotes #bestfriend #imissyou #shorts'

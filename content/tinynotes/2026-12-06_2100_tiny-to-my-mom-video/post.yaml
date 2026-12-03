@@ -1,0 +1,25 @@
+brand: tinynotes
+publish_at: '2026-12-06T21:00:00+01:00'
+platforms:
+  instagram:
+    kind: reel
+    media:
+    - video.mp4
+    cover: cover.jpg
+    caption: 'to my mom 🤍
+
+
+      Send this to your mom. She''s waiting for your call.
+
+
+      #mom #callyourmom #sendthistosomeone #tinynotes #cuteanimation #family'
+  youtube:
+    kind: short
+    media:
+    - video.mp4
+    title: 'To My Mom… 🤍 #shorts'
+    description: 'Sorry for every ''later''. A tiny bunny finally calls mom. Send
+      this to your mom. She''s waiting for your call.
+
+
+      #tinynotes #mom #shorts'

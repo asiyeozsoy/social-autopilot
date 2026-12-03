@@ -1,0 +1,25 @@
+brand: tinynotes
+publish_at: '2026-12-05T21:30:00+01:00'
+platforms:
+  instagram:
+    kind: reel
+    media:
+    - video.mp4
+    cover: cover.jpg
+    caption: 'to the one I hurt 🥺
+
+
+      Send this to them before it''s too late.
+
+
+      #sendthistosomeone #imsorry #forgiveme #tinynotes #cuteanimation #relationships'
+  youtube:
+    kind: short
+    media:
+    - video.mp4
+    title: 'To The One I Hurt… 🥺 #shorts'
+    description: 'A tiny bunny in the rain with a note: I was wrong. I''m sorry. Send
+      this to them before it''s too late.
+
+
+      #tinynotes #imsorry #shorts'
