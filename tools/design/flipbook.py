@@ -106,6 +106,22 @@ def subject_top(im):
     return int(rows[0] * 2) if len(rows) else H
 
 
+def _make_headroom(im, need):
+    k = max(0.62, (H - need) / H)
+    fw, fh = int(W * k), int(H * k)
+    fg = im.convert("RGB").resize((fw, fh), Image.LANCZOS)
+    bg = im.convert("RGB").filter(ImageFilter.GaussianBlur(45))
+    bg = Image.blend(bg, Image.new("RGB", bg.size, (0, 0, 0)), 0.18)
+    mask = Image.new("L", (fw, fh), 255)
+    md = ImageDraw.Draw(mask)
+    feather = 60
+    for i in range(feather):
+        a = int(255 * i / feather)
+        md.rectangle((i, i, fw - 1 - i, fh - 1 + feather), outline=a)  # soft top/side edges, hard bottom
+    bg.paste(fg, ((W - fw) // 2, H - fh), mask)
+    return bg.convert("RGBA")
+
+
 def _block_h(d, text, size, brand, sub):
     f, lines, s = _fit(d, text, size, brand, TEXT_W, 3)
     h = int(s * (1.1 if brand == "tinynotes" else 1.18)) * len(lines)
@@ -129,8 +145,13 @@ def flip_slide(art, out, text, sub=None, brand="tinynotes", y=300, size=None, lo
         if top - gap - bh >= y_min:
             y = top - gap - bh
             break
-        if size <= 60:
-            y = y_min
+        if size <= (84 if brand == "tinynotes" else 60):
+            # no room above the head: shrink the picture into the lower part of the slide over a
+            # blurred copy of itself, which opens clean space above the head for the text
+            need = (y_min + bh + gap) - top + 20
+            im = _make_headroom(im, need)
+            top = subject_top(im)
+            y = max(y_min, top - gap - bh)
             break
         size -= 6
     f, lines, s = _fit(d, text, size, brand, TEXT_W, 3)
