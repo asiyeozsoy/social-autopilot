@@ -1560,6 +1560,20 @@
     "status": "published",
     "url": "https://www.instagram.com/p/DgYA7C-HTfR/"
   },
+  "factyeap/2026-12-03_1900_bears-midnight-cake-post::facebook": {
+    "at": "2026-12-03T18:06:29+00:00",
+    "attempts": 1,
+    "remote_id": "633502523179601_122261020628854899",
+    "status": "published",
+    "url": "https://www.facebook.com/633502523179601_122261020628854899"
+  },
+  "factyeap/2026-12-03_1900_bears-midnight-cake-post::instagram": {
+    "at": "2026-12-03T18:06:20+00:00",
+    "attempts": 1,
+    "remote_id": "18096407741686846",
+    "status": "published",
+    "url": "https://www.instagram.com/p/Dgfu9g6DdwM/"
+  },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
     "attempts": 1,
