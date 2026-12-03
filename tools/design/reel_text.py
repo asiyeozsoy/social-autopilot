@@ -46,7 +46,7 @@ def _subject_top(png):
 
 def _layer(text, brand, top):
     main, _, sub = text.partition("|")
-    size = 112 if brand == "tinynotes" else 84
+    size = 136 if brand == "tinynotes" else 96
     d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
     while True:
         f = _font(brand, size)
