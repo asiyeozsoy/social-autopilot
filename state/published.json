@@ -1588,6 +1588,20 @@
     "status": "published",
     "url": "https://www.instagram.com/p/DgkMMDuGpMZ/"
   },
+  "factyeap/2026-12-06_1900_bears-final-boss-mom-post::facebook": {
+    "at": "2026-12-06T18:09:07+00:00",
+    "attempts": 1,
+    "remote_id": "633502523179601_122261389496854899",
+    "status": "published",
+    "url": "https://www.facebook.com/633502523179601_122261389496854899"
+  },
+  "factyeap/2026-12-06_1900_bears-final-boss-mom-post::instagram": {
+    "at": "2026-12-06T18:09:00+00:00",
+    "attempts": 1,
+    "remote_id": "18111910661348957",
+    "status": "published",
+    "url": "https://www.instagram.com/p/Dgndph7mofs/"
+  },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
     "attempts": 1,
