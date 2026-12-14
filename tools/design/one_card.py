@@ -14,7 +14,7 @@ for i, ln in enumerate(lines):
     assert w <= W - 2 * R.SAFE_X, f'{ln!r} too wide: {w}'
     x = (W - w) / 2; y = pad + i * lh
     if brand == 'factyeap':
-        d.text((x, y), ln, font=f, fill='white', stroke_width=7, stroke_fill=(20, 16, 14))
+        d.text((x, y), ln, font=f, fill='white', stroke_width=max(3, round(size * 0.06)), stroke_fill=(20, 16, 14))
     else:
         d.text((x, y), ln, font=f, fill=(255, 250, 242, 255))
 if brand != 'factyeap':
