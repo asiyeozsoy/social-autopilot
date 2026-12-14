@@ -1686,10 +1686,11 @@
     "url": "https://www.instagram.com/reel/Dg7i7NtoVlZ/"
   },
   "factyeap/2026-12-14_1529_gift-from-cub::instagram": {
-    "at": "2026-12-14T14:30:46+00:00",
-    "attempts": 1,
-    "error": "PublishError: instagram media processing failed: {'id': '17922743877469002', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
-    "status": "failed"
+    "at": "2026-12-14T14:41:34+00:00",
+    "attempts": 2,
+    "remote_id": "18124007434961625",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7sO9PRwV_/"
   },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
@@ -5110,10 +5111,17 @@
     "url": "https://www.instagram.com/reel/Dg7kVMwyHHL/"
   },
   "tinynotes/2026-12-14_1526_gift-from-tiny::instagram": {
-    "at": "2026-12-14T14:30:39+00:00",
-    "attempts": 1,
-    "error": "PublishError: instagram media processing failed: {'id': '18028740212781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "at": "2026-12-14T14:40:56+00:00",
+    "attempts": 2,
+    "error": "PublishError: instagram media processing failed: {'id': '18028741691781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
     "status": "failed"
+  },
+  "tinynotes/2026-12-14_1540_hydrate-tiny::instagram": {
+    "at": "2026-12-14T14:42:12+00:00",
+    "attempts": 1,
+    "remote_id": "17918965155487375",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7sTivBkVo/"
   },
   "tinynotes/2026-12-14_1930_cousin-post::facebook": {
     "at": "2026-11-29T14:50:32+00:00",
