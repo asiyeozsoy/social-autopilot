@@ -6,6 +6,7 @@ from the middle of that segment).
 
 python tools/design/reel_text.py in.mp4 out.mp4 brand "0-1.5:hook text" "1.5-4:second line" "4-8:last line|small sub line"
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -102,6 +103,9 @@ def _logo(brand):
     lay = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     sh = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     pos = ((VW - lw) // 2, 205)   # top centre, under the reels top bar, never over the character
+    if os.environ.get("LOGO_POS") == "bl":   # close-ups where the head reaches the top: faint, bottom-left
+        lg.putalpha(lg.split()[3].point(lambda v: int(v * 0.6)))
+        pos = (SAFE_X, 1560)
     sh.alpha_composite(lg, pos)
     shadow = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     shadow.putalpha(sh.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.6)))
