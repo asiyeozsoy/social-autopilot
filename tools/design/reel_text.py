@@ -50,7 +50,7 @@ def _layer(text, brand, top):
     right = text.startswith(">")    # ">text": short line in the upper-right empty area (close-ups)
     text = text.lstrip("^>")
     main, _, sub = text.partition("|")
-    size = 136 if brand == "tinynotes" else 96
+    size = 170 if brand == "tinynotes" else 124
     d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
     while True:
         f = _font(brand, size)
@@ -114,7 +114,35 @@ def _logo(brand):
     return lay
 
 
+MAX_WORDS, MIN_SECS, SECS_PER_WORD = 3, 1.3, 0.45
+
+
+def check_cards(brand, segments):
+    """Asiye's readability rule, measured before rendering: every card is ONE line at full size,
+    at most 3 words, and stays on screen long enough to read (>=1.3 s, +0.45 s per word)."""
+    bad = []
+    f = _font(brand, 170 if brand == "tinynotes" else 124)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
+    for seg in segments:
+        span, text = seg.split(":", 1)
+        a, b = (float(x) for x in span.split("-"))
+        t = text.lstrip("^>").partition("|")[0]
+        words = len(t.split())
+        need = max(MIN_SECS, 0.4 + SECS_PER_WORD * words)
+        if "|" in text:
+            bad.append(f"{t!r}: no sub-lines")
+        if words > MAX_WORDS:
+            bad.append(f"{t!r}: {words} words (max {MAX_WORDS})")
+        if d0.textlength(t, font=f) > VW - 2 * SAFE_X:
+            bad.append(f"{t!r}: does not fit on one line at full size")
+        if b - a < need - 1e-6:
+            bad.append(f"{t!r}: on screen {b - a:.2f}s, needs {need:.2f}s")
+    if bad:
+        raise SystemExit("unreadable cards:\n  " + "\n  ".join(bad))
+
+
 def build(src, out, brand, segments):
+    check_cards(brand, segments)
     tmp = Path(tempfile.mkdtemp())
     inputs, filters, last = ["-i", src], [f"[0:v]scale={VW}:{VH}:flags=lanczos,setsar=1[v0]"], "v0"
     for i, seg in enumerate(segments):
