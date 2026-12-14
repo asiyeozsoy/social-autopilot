@@ -69,7 +69,7 @@ def _layer(text, brand, top):
         fs = _font(brand, int(size * 0.62))
         sub_lines = textwrap.wrap(sub, 30) if sub else []
         bh = lh * len(lines) + (18 + int(fs.size * 1.15) * len(sub_lines) if sub_lines else 0)
-        y = 420 if right else (min(560, top - 90 - bh) if not bottom else 1440 - bh)
+        y = 420 if right else (min(560, top - 90 - bh) if not bottom else 1490 - bh)
         if right or bottom or y >= TOP_MIN or size <= 70:
             y = max(TOP_MIN, y)
             break
@@ -104,8 +104,8 @@ def _logo(brand):
     sh = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     pos = ((VW - lw) // 2, 205)   # top centre, under the reels top bar, never over the character
     if os.environ.get("LOGO_POS") == "bl":   # close-ups where the head reaches the top: faint, bottom-left
-        lg.putalpha(lg.split()[3].point(lambda v: int(v * 0.6)))
-        pos = (SAFE_X, 1560)
+        _al = float(os.environ.get("LOGO_ALPHA", "0.6")); lg.putalpha(lg.split()[3].point(lambda v: int(v * _al)))
+        pos = (SAFE_X, int(os.environ.get("LOGO_Y", "1530")))
     sh.alpha_composite(lg, pos)
     shadow = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
     shadow.putalpha(sh.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.6)))
@@ -114,12 +114,13 @@ def _logo(brand):
     return lay
 
 
-MAX_WORDS, MIN_SECS, SECS_PER_WORD = 3, 1.3, 0.45
+MAX_LINE_WORDS, MAX_LINES, MAX_WORDS, MIN_SECS, SECS_PER_WORD = 3, 3, 7, 1.6, 0.35
 
 
 def check_cards(brand, segments):
-    """Asiye's readability rule, measured before rendering: every card is ONE line at full size,
-    at most 3 words, and stays on screen long enough to read (>=1.3 s, +0.45 s per word)."""
+    """Asiye's readability rule, measured before rendering: one or two cards per short video,
+    lines stacked ("\\n"), each line <=3 words and fitting on one line at full size, <=3 lines,
+    <=7 words per card, and the card stays up long enough to read (>=1.6 s, 0.5 s + 0.35 s/word)."""
     bad = []
     f = _font(brand, 170 if brand == "tinynotes" else 124)
     d0 = ImageDraw.Draw(Image.new("RGBA", (VW, VH)))
@@ -127,14 +128,20 @@ def check_cards(brand, segments):
         span, text = seg.split(":", 1)
         a, b = (float(x) for x in span.split("-"))
         t = text.lstrip("^>").partition("|")[0]
+        lines = t.split("\n")
         words = len(t.split())
-        need = max(MIN_SECS, 0.4 + SECS_PER_WORD * words)
+        need = max(MIN_SECS, 0.5 + SECS_PER_WORD * words)
         if "|" in text:
             bad.append(f"{t!r}: no sub-lines")
+        if len(lines) > MAX_LINES:
+            bad.append(f"{t!r}: {len(lines)} lines (max {MAX_LINES})")
         if words > MAX_WORDS:
             bad.append(f"{t!r}: {words} words (max {MAX_WORDS})")
-        if d0.textlength(t, font=f) > VW - 2 * SAFE_X:
-            bad.append(f"{t!r}: does not fit on one line at full size")
+        for ln in lines:
+            if len(ln.split()) > MAX_LINE_WORDS:
+                bad.append(f"{ln!r}: {len(ln.split())} words on one line (max {MAX_LINE_WORDS})")
+            if d0.textlength(ln, font=f) > VW - 2 * SAFE_X:
+                bad.append(f"{ln!r}: does not fit on one line at full size")
         if b - a < need - 1e-6:
             bad.append(f"{t!r}: on screen {b - a:.2f}s, needs {need:.2f}s")
     if bad:
@@ -142,11 +149,13 @@ def check_cards(brand, segments):
 
 
 def build(src, out, brand, segments):
+    segments = [g.replace("\\n", "\n") for g in segments]
     check_cards(brand, segments)
     tmp = Path(tempfile.mkdtemp())
     inputs, filters, last = ["-i", src], [f"[0:v]scale={VW}:{VH}:flags=lanczos,setsar=1[v0]"], "v0"
     for i, seg in enumerate(segments):
         span, text = seg.split(":", 1)
+        text = text.replace("\\n", "\n")
         a, b = (float(x) for x in span.split("-"))
         fr = tmp / f"f{i}.png"
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", str((a + b) / 2), "-i", src,
