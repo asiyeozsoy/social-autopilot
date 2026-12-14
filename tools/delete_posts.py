@@ -18,6 +18,9 @@ V = os.environ.get("GRAPH_API_VERSION") or "v22.0"
 G = f"https://graph.facebook.com/{V}"
 
 
+ONLY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")), "")
+
+
 def main():
     dry = "--dry-run" in sys.argv
     ids = [l.strip() for l in Path(sys.argv[1]).read_text().splitlines() if l.strip() and not l.startswith("#")]
@@ -27,7 +30,7 @@ def main():
     ok = fail = 0
     for pid in ids:
         brand = pid.split("/")[0].upper()
-        for plat in ("instagram", "facebook"):
+        for plat in [x for x in ("instagram", "facebook") if not ONLY or x == ONLY]:
             k = f"{pid}::{plat}"
             e = state.get(k)
             if not e or e.get("status") != "published" or not e.get("remote_id"):

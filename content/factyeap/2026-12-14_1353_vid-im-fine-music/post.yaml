@@ -1,0 +1,17 @@
+brand: factyeap
+publish_at: '2026-12-14T13:53:00+01:00'
+mirror_facebook: false
+platforms:
+  instagram:
+    kind: reel
+    media:
+    - video.mp4
+    caption: 'I''m fine. totally fine. 🙂🐻
+
+
+      tag someone who''s "fine".
+
+
+      #factyeap #imfine #relatable #funny #bearfamily'
+    audio_id: '1709843904136723'
+    audio_required: true

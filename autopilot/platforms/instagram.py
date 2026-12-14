@@ -96,6 +96,8 @@ def publish(post, pp, content_root):
         extra = {"cover_url": public_url(pp.cover, content_root)} if pp.cover else {}
         audio = getattr(pp, "audio_id", "")
         cid = None
+        if audio and getattr(pp, "audio_required", False) and token.startswith("IG"):
+            raise RuntimeError("music needs a Facebook-login key")
         if audio and not token.startswith("IG"):  # music from Instagram's library (Facebook-login keys only)
             try:
                 conf = json.dumps({"audio_id": audio, "audio_volume": 100, "video_volume": 0})
@@ -105,6 +107,8 @@ def publish(post, pp, content_root):
             except NotConfigured:
                 raise
             except Exception as e:  # never lose the post over the music: fall back to the video's own sound
+                if getattr(pp, "audio_required", False):
+                    raise
                 print(f"  instagram music {audio} not accepted ({str(e)[:160]}); posting with the video's own sound")
                 cid = None
         if cid is None:

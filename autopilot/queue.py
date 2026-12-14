@@ -48,6 +48,7 @@ class PlatformPost:
     title: str = ""
     description: str = ""
     cover: Path | None = None  # cover.jpg next to post.yaml: the Reels cover / grid thumbnail
+    audio_required: bool = False  # with audio_id: fail rather than post without the music
     audio_id: str = ""  # Instagram reels: a track from Instagram's music library (replaces the video's own sound)
 
 
@@ -105,9 +106,10 @@ def load_post(folder: Path, root: Path) -> Post:
             description=str(p.get("description", "")).strip(),
             cover=(folder / "cover.jpg") if (folder / "cover.jpg").exists() else None,
             audio_id=str(p.get("audio_id", "") or "").strip(),
+            audio_required=bool(p.get("audio_required", False)),
         )
     # Facebook mirrors Instagram unless a post says otherwise
-    if "facebook" not in post.platforms and "instagram" in post.platforms:
+    if "facebook" not in post.platforms and "instagram" in post.platforms and spec.get("mirror_facebook", True):
         ig = post.platforms["instagram"]
         post.platforms["facebook"] = PlatformPost("facebook", ig.kind, ig.media, ig.caption, cover=ig.cover)
     return post
