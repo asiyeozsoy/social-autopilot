@@ -1616,6 +1616,20 @@
     "status": "published",
     "url": "https://www.instagram.com/reel/Dg7XvWsvNvY/"
   },
+  "factyeap/2026-12-14_1250_vid-im-fine::facebook": {
+    "at": "2026-12-14T11:54:16+00:00",
+    "attempts": 1,
+    "remote_id": "1727771322123835",
+    "status": "published",
+    "url": "https://www.facebook.com/reel/1727771322123835"
+  },
+  "factyeap/2026-12-14_1250_vid-im-fine::instagram": {
+    "at": "2026-12-14T11:54:08+00:00",
+    "attempts": 1,
+    "remote_id": "18257452177308977",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7ZFHTRbkm/"
+  },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
     "attempts": 1,
@@ -4992,6 +5006,20 @@
     "remote_id": "18425428015083597",
     "status": "published",
     "url": "https://www.instagram.com/reel/Dg7X1qvNgno/"
+  },
+  "tinynotes/2026-12-14_1250_vid-my-fav::facebook": {
+    "at": "2026-12-14T11:55:59+00:00",
+    "attempts": 1,
+    "remote_id": "4814809372176056",
+    "status": "published",
+    "url": "https://www.facebook.com/reel/4814809372176056"
+  },
+  "tinynotes/2026-12-14_1250_vid-my-fav::instagram": {
+    "at": "2026-12-14T11:55:52+00:00",
+    "attempts": 1,
+    "remote_id": "18149436040608871",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7ZQ8JOpug/"
   },
   "tinynotes/2026-12-14_1930_cousin-post::facebook": {
     "at": "2026-11-29T14:50:32+00:00",
