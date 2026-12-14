@@ -1644,6 +1644,26 @@
     "status": "published",
     "url": "https://www.instagram.com/reel/Dg7agJRB3LI/"
   },
+  "factyeap/2026-12-14_1351_vid-drink-water-music::instagram": {
+    "at": "2026-12-14T12:58:08+00:00",
+    "attempts": 1,
+    "error": "PublishError: instagram media processing failed: {'id': '17922735852469002', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "status": "failed"
+  },
+  "factyeap/2026-12-14_1353_vid-im-fine-music::instagram": {
+    "at": "2026-12-14T12:58:08+00:00",
+    "attempts": 1,
+    "remote_id": "18257452177308977",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7ZFHTRbkm/"
+  },
+  "factyeap/2026-12-14_1355_vid-bed-misses-you-music::instagram": {
+    "at": "2026-12-14T12:58:08+00:00",
+    "attempts": 1,
+    "remote_id": "18134644078862963",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7agJRB3LI/"
+  },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
     "at": "2026-11-02T11:07:22+00:00",
     "attempts": 1,
@@ -5030,6 +5050,19 @@
   },
   "tinynotes/2026-12-14_1250_vid-my-fav::instagram": {
     "at": "2026-12-14T11:55:52+00:00",
+    "attempts": 1,
+    "remote_id": "18149436040608871",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/Dg7ZQ8JOpug/"
+  },
+  "tinynotes/2026-12-14_1347_vid-free-hug-music::instagram": {
+    "at": "2026-12-14T12:58:01+00:00",
+    "attempts": 1,
+    "error": "PublishError: instagram media processing failed: {'id': '18028726283781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "status": "failed"
+  },
+  "tinynotes/2026-12-14_1349_vid-my-fav-music::instagram": {
+    "at": "2026-12-14T12:58:01+00:00",
     "attempts": 1,
     "remote_id": "18149436040608871",
     "status": "published",
