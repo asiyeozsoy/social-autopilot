@@ -5144,6 +5144,12 @@
     "status": "published",
     "url": "https://www.instagram.com/p/DgVFXecHRfq/"
   },
+  "tinynotes/2026-12-15_0535_thank-you-2026::instagram": {
+    "at": "2026-12-15T04:36:28+00:00",
+    "attempts": 1,
+    "error": "PublishError: instagram media processing failed: {'id': '18028837937781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "status": "failed"
+  },
   "tinynotes/2026-12-15_1230_bed06-cant-sleep-post::facebook": {
     "at": "2026-11-29T14:50:56+00:00",
     "attempts": 1,
