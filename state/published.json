@@ -1693,9 +1693,9 @@
     "url": "https://www.instagram.com/reel/Dg7sO9PRwV_/"
   },
   "factyeap/2026-12-15_0538_thank-you-mom::instagram": {
-    "at": "2026-12-15T04:46:44+00:00",
-    "attempts": 1,
-    "error": "PublishError: instagram media processing failed: {'id': '17922824586469002', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "at": "2026-12-15T04:57:00+00:00",
+    "attempts": 2,
+    "error": "PublishError: instagram media processing failed: {'id': '17922825552469002', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
     "status": "failed"
   },
   "tinynotes/2026-11-02_0830_fb-gm-turkish::facebook": {
@@ -5151,9 +5151,9 @@
     "url": "https://www.instagram.com/p/DgVFXecHRfq/"
   },
   "tinynotes/2026-12-15_0535_thank-you-2026::instagram": {
-    "at": "2026-12-15T04:46:38+00:00",
-    "attempts": 2,
-    "error": "PublishError: instagram media processing failed: {'id': '18028839596781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
+    "at": "2026-12-15T04:56:53+00:00",
+    "attempts": 3,
+    "error": "PublishError: instagram media processing failed: {'id': '18028840619781360', 'status': 'Error: Media upload has failed with error code 2207076', 'status_code': 'ERROR'}",
     "status": "failed"
   },
   "tinynotes/2026-12-15_1230_bed06-cant-sleep-post::facebook": {
