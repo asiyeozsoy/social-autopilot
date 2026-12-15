@@ -27,7 +27,7 @@ else:
     halo = Image.new('RGBA', im.size, (15, 10, 8, 0))
     halo.putalpha(im.split()[3].filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.42)))
     halo.alpha_composite(im); im = halo
-im.save('/tmp/card.png'); R._logo(brand).save('/tmp/logo.png')
+im.save('/tmp/card.png'); _lg = R._logo(brand); _lg.putalpha(_lg.split()[3].point(lambda v: int(v * float(os.environ.get('LOGO_ALPHA', '0.4'))))); _lg.save('/tmp/logo.png')  # logo at 40 % so it never competes with the text
 moves = [m.split(':') for m in sys.argv[6:]]          # e.g. "0-1.2:260" "1.45-9:1080"
 expr = None
 for k in range(len(moves) - 1, -1, -1):
